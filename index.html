@@ -30,7 +30,7 @@ document.getElementById('f').onsubmit = async (e) => {
     const j = await r.json().catch(() => ({}));
     if (r.ok) {
   msg.textContent = 'Password changed! Redirecting you to the important stuff...';
-  setTimeout(() => { location.href = 'https://www.bws.com.au'; }, 2500);
+  setTimeout(() => { location.href = 'https://www.bws.com.au'; }, 1000);
 } else {
   msg.textContent = j.msg || j.message || 'Could not change the password.';
 }
