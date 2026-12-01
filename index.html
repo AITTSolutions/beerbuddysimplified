@@ -28,7 +28,12 @@ document.getElementById('f').onsubmit = async (e) => {
       headers: { apikey: SUPABASE_KEY, Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' },
       body: JSON.stringify({ password: a }) });
     const j = await r.json().catch(() => ({}));
-    msg.textContent = r.ok ? 'Done! You can now log in to the app with your new password.' : (j.msg || j.message || 'Could not change the password.');
+    if (r.ok) {
+  msg.textContent = 'Password changed! Redirecting you to the important stuff...';
+  setTimeout(() => { location.href = 'https://www.bws.com.au'; }, 2500);
+} else {
+  msg.textContent = j.msg || j.message || 'Could not change the password.';
+}
   } catch (err) { msg.textContent = 'No connection. Try again.'; }
 };
 </script></body></html>
